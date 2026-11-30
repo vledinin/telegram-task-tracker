@@ -9,6 +9,8 @@ import {
     validateTaskFilter,
     validateTaskId
 } from './task.validation.js'
+import { validateUserId }
+    from '../user/user.validation.js'
 
 export const taskService = {
 
@@ -19,6 +21,9 @@ export const taskService = {
         priority = 'medium',
         category = 'other'
     ) {
+
+        const validatedUserId =
+            validateUserId(userId)
 
         const validatedTitle =
             validateTaskTitle(title)
@@ -33,7 +38,7 @@ export const taskService = {
             validateTaskCategory(category)
 
         return taskRepository.createTask({
-            userId,
+            userId: validatedUserId,
             title: validatedTitle,
             dueDate: validatedDueDate,
             priority: validatedPriority,
@@ -84,6 +89,9 @@ export const taskService = {
         filter = 'all'
     ) {
 
+        const validatedUserId =
+            validateUserId(userId)
+
         const validatedPage =
             validateTaskPage(page)
 
@@ -97,7 +105,7 @@ export const taskService = {
 
         const tasks =
             await taskRepository.getUserTasks(
-                userId,
+                validatedUserId,
                 limit,
                 offset,
                 validatedFilter
@@ -105,7 +113,7 @@ export const taskService = {
 
         const totalTasks =
             await taskRepository.countUserTasks(
-                userId,
+                validatedUserId,
                 validatedFilter
             )
 
@@ -127,12 +135,15 @@ export const taskService = {
         userId
     ) {
 
+        const validatedUserId =
+            validateUserId(userId)
+
         const validatedTaskId =
             validateTaskId(taskId)
 
         return taskRepository.markTaskDone(
             validatedTaskId,
-            userId
+            validatedUserId
         )
     },
 
@@ -141,12 +152,15 @@ export const taskService = {
         userId
     ) {
 
+        const validatedUserId =
+            validateUserId(userId)
+
         const validatedTaskId =
             validateTaskId(taskId)
 
         return taskRepository.deleteTask(
             validatedTaskId,
-            userId
+            validatedUserId
         )
     },
 
@@ -155,6 +169,9 @@ export const taskService = {
         userId,
         title
     ) {
+
+        const validatedUserId =
+            validateUserId(userId)
 
         const validatedTaskId =
             validateTaskId(taskId)
@@ -165,7 +182,7 @@ export const taskService = {
 
         return taskRepository.updateTaskTitle(
             validatedTaskId,
-            userId,
+            validatedUserId,
             validatedTitle
         )
     },
@@ -176,6 +193,9 @@ export const taskService = {
         priority
     ) {
 
+        const validatedUserId =
+            validateUserId(userId)
+
         const validatedTaskId =
             validateTaskId(taskId)
 
@@ -184,7 +204,7 @@ export const taskService = {
 
         return taskRepository.updateTaskPriority(
             validatedTaskId,
-            userId,
+            validatedUserId,
             validatedPriority
         )
     },
@@ -195,6 +215,9 @@ export const taskService = {
         category
     ) {
 
+        const validatedUserId =
+            validateUserId(userId)
+
         const validatedTaskId =
             validateTaskId(taskId)
 
@@ -203,7 +226,7 @@ export const taskService = {
 
         return taskRepository.updateTaskCategory(
             validatedTaskId,
-            userId,
+            validatedUserId,
             validatedCategory
         )
     }
