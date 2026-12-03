@@ -1,5 +1,7 @@
 import { statisticsRepository }
     from './statistics.repository.js'
+import { validateUserId }
+    from '../user/user.validation.js'
 
 export const statisticsService = {
 
@@ -7,19 +9,22 @@ export const statisticsService = {
         userId
     ) {
 
+        const validatedUserId =
+            validateUserId(userId)
+
         const statistics =
             await statisticsRepository.getUserStatistics(
-                userId
+                validatedUserId
             )
 
         const categories =
             await statisticsRepository.getTasksByCategory(
-                userId
+                validatedUserId
             )
 
         const priorities =
             await statisticsRepository.getTasksByPriority(
-                userId
+                validatedUserId
             )
 
         return {
