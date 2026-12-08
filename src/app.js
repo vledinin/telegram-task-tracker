@@ -27,6 +27,9 @@ async function start() {
             'Database connection error:',
             err
         )
+
+        process.exitCode = 1
+        return
     }
 
     const bot = await loadBot()
