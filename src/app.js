@@ -31,19 +31,33 @@ async function start() {
 
     const bot = await loadBot()
 
-    bot.catch((err) => {
+    bot.catch(async (err, ctx) => {
 
         console.error(
             'Bot error:',
             err
         )
+
+        try {
+            await ctx.reply(
+                'Something went wrong. Please try again later.'
+            )
+        } catch (replyError) {
+
+            console.error(
+                'Failed to notify user:',
+                replyError
+            )
+        }
     })
 
     console.log(
         'Starting bot...'
     )
 
-    bot.launch() // с await блокируется лог
+    bot.launch().catch((error) => {
+        console.error('Bot launch error:', error)
+    })
 
     console.log(
         'Bot started'
@@ -53,4 +67,6 @@ async function start() {
     process.once('SIGTERM', () => bot.stop('SIGTERM'))
 }
 
-start()
+start().catch((error) => {
+    console.error('Application startup error:', error)
+})

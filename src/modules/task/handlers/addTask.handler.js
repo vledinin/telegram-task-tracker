@@ -2,6 +2,8 @@ import { taskService }
     from "../task.service.js"
 import { userService }
     from "../../user/user.service.js"
+import { ValidationError }
+    from '../../../errors/validation.error.js'
 
 export async function handleAddTask(
     ctx
@@ -45,8 +47,13 @@ export async function handleAddTask(
         )
 
     } catch (error) {
-        return ctx.reply(
-            error.message
-        )
+
+        if (error instanceof ValidationError) {
+            return ctx.reply(
+                error.message
+            )
+        }
+
+        throw error
     }
 }

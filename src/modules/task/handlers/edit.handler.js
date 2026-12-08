@@ -10,8 +10,10 @@ import { validateTaskTitle }
     from '../task.validation.js'
 import { mainKeyboard }
     from "../../../keyboards/main.keyboard.js"
+import { ValidationError }
+    from '../../../errors/validation.error.js'
 import {Markup}
-    from "telegraf";
+    from "telegraf"
 
 export async function handleEditByAction(
     ctx
@@ -84,7 +86,14 @@ export async function handleEditByText(
     try {
         newTitle = validateTaskTitle(ctx.message.text)
     } catch (error) {
-        return ctx.reply(error.message)
+
+        if (error instanceof ValidationError) {
+            return ctx.reply(
+                error.message
+            )
+        }
+
+        throw error
     }
 
     const updatedTask =

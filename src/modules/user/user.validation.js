@@ -1,9 +1,12 @@
+import { ValidationError }
+    from '../../errors/validation.error.js'
+
 export function validateTelegramId(telegramId) {
     if (
         !Number.isSafeInteger(telegramId) ||
         telegramId < 1
     ) {
-        throw new Error(
+        throw new ValidationError(
             'Telegram ID must be a positive safe integer.'
         )
     }
@@ -17,7 +20,7 @@ export function validateUserId(userId) {
         userId < 1 ||
         userId > 2147483647
     ) {
-        throw new Error('User ID must be a positive integer.')
+        throw new ValidationError('User ID must be a positive integer.')
     }
 
     return userId

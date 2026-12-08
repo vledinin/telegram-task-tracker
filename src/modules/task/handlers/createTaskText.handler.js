@@ -4,6 +4,8 @@ import { validateDueDate }
     from '../task.validation.js'
 import { validateTaskTitle }
     from '../task.validation.js'
+import { ValidationError }
+    from '../../../errors/validation.error.js'
 import {Markup}
     from "telegraf"
 
@@ -30,8 +32,15 @@ export async function handleCreateTaskText(
         try {
             title = validateTaskTitle(ctx.message.text)
         } catch (error) {
-            await ctx.reply(error.message)
-            return true
+
+            if (error instanceof ValidationError) {
+                await ctx.reply(
+                    error.message
+                )
+                return true
+            }
+
+            throw error
         }
 
         session.title = title
@@ -71,11 +80,14 @@ export async function handleCreateTaskText(
 
             } catch (error) {
 
-                await ctx.reply(
-                    error.message
-                )
+                if (error instanceof ValidationError) {
+                    await ctx.reply(
+                        error.message
+                    )
+                    return true
+                }
 
-                return true
+                throw error
             }
         }
 

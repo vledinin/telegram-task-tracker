@@ -6,24 +6,26 @@ import {
     TASK_TITLE_MIN_LENGTH,
     TASK_TITLE_MAX_LENGTH,
 } from '../../constants/validation.constants.js'
+import { ValidationError }
+    from '../../errors/validation.error.js'
 
 export function validateTaskTitle(title) {
     const normalizedTitle = title.trim()
 
     if (!normalizedTitle) {
-        throw new Error('Task title cannot be empty.')
+        throw new ValidationError('Task title cannot be empty.')
     }
 
     if (normalizedTitle.length < TASK_TITLE_MIN_LENGTH) {
-        throw new Error('Task title must contain at least 3 characters.')
+        throw new ValidationError('Task title must contain at least 3 characters.')
     }
 
     if (normalizedTitle.length > TASK_TITLE_MAX_LENGTH) {
-        throw new Error('Task title cannot exceed 100 characters.')
+        throw new ValidationError('Task title cannot exceed 100 characters.')
     }
 
     if (!/[a-zA-Zа-яА-ЯёЁ0-9]/.test(normalizedTitle)) {
-        throw new Error('Task title must contain at least one letter or number.')
+        throw new ValidationError('Task title must contain at least one letter or number.')
     }
 
     return normalizedTitle
@@ -39,7 +41,7 @@ export function validateDueDate(dueDate) {
         /^\d{4}-\d{2}-\d{2}$/
 
     if (!datePattern.test(dueDate)) {
-        throw new Error(
+        throw new ValidationError(
             'Invalid date format. Use YYYY-MM-DD'
         )
     }
@@ -67,7 +69,7 @@ export function validateDueDate(dueDate) {
         date.getUTCDate() === day
 
     if (!isValidDate) {
-        throw new Error(
+        throw new ValidationError(
             'Invalid date format. Use YYYY-MM-DD'
         )
     }
@@ -77,7 +79,7 @@ export function validateDueDate(dueDate) {
 
 export function validateTaskPriority(priority) {
     if (typeof priority !== 'string') {
-        throw new Error(
+        throw new ValidationError(
             'Priority must be low, medium or high'
         )
     }
@@ -86,7 +88,7 @@ export function validateTaskPriority(priority) {
         priority.trim().toLowerCase()
 
     if (!allowedPriorities.includes(normalizedPriority)) {
-        throw new Error(
+        throw new ValidationError(
             'Priority must be low, medium or high'
         )
     }
@@ -96,7 +98,7 @@ export function validateTaskPriority(priority) {
 
 export function validateTaskCategory(category) {
     if (typeof category !== 'string') {
-        throw new Error(
+        throw new ValidationError(
             'Category must be work, study, home, health, shopping or other'
         )
     }
@@ -105,7 +107,7 @@ export function validateTaskCategory(category) {
         category.trim().toLowerCase()
 
     if (!allowedCategories.includes(normalizedCategory)) {
-        throw new Error(
+        throw new ValidationError(
             'Category must be work, study, home, health, shopping or other'
         )
     }
@@ -115,7 +117,7 @@ export function validateTaskCategory(category) {
 
 export function validateTaskPage(page) {
     if (!Number.isInteger(page) || page < 1) {
-        throw new Error(
+        throw new ValidationError(
             'Page must be a positive integer.'
         )
     }
@@ -131,7 +133,7 @@ export function validateTaskFilter(filter) {
     ]
 
     if (!allowedFilters.includes(filter)) {
-        throw new Error(
+        throw new ValidationError(
             'Filter must be all, active or done.'
         )
     }
@@ -141,7 +143,7 @@ export function validateTaskFilter(filter) {
 
 export function validateTaskId(taskId) {
     if (!Number.isInteger(taskId) || taskId < 1) {
-        throw new Error(
+        throw new ValidationError(
             'Task id must be a positive integer.'
         )
     }
