@@ -34,6 +34,75 @@ async function start() {
 
     const bot = await loadBot()
 
+    let isShuttingDown = false
+
+    async function shutdown(signal) {
+
+        if (isShuttingDown) {
+            return
+        }
+
+        isShuttingDown = true
+
+        let shutdownFailed = false
+
+        console.log(
+            `Received ${signal}. Shutting down...`
+        )
+
+        try {
+            console.log(
+                'Stopping bot...'
+            )
+
+            bot.stop(signal)
+
+            console.log(
+                'Bot stopped.'
+            )
+
+        } catch (error) {
+
+            shutdownFailed = true
+
+            console.error(
+                'Bot stop error:',
+                error
+            )
+
+            process.exitCode = 1
+        }
+
+        try {
+            console.log(
+                'Closing database pool...'
+            )
+
+            await pool.end()
+
+            console.log(
+                'Database pool closed.'
+            )
+
+        } catch (error) {
+
+            shutdownFailed = true
+
+            console.error(
+                'Database pool shutdown error:',
+                error
+            )
+
+            process.exitCode = 1
+        }
+
+        if (!shutdownFailed) {
+            console.log(
+                'Application stopped successfully'
+            )
+        }
+    }
+
     bot.catch(async (err, ctx) => {
 
         console.error(
@@ -59,17 +128,27 @@ async function start() {
     )
 
     bot.launch().catch((error) => {
-        console.error('Bot launch error:', error)
+        console.error(
+            'Bot launch error:',
+            error
+        )
+
+        process.exitCode = 1
     })
 
     console.log(
-        'Bot started'
+        'Bot launch initiated'
     )
 
-    process.once('SIGINT', () => bot.stop('SIGINT'))
-    process.once('SIGTERM', () => bot.stop('SIGTERM'))
+    process.once('SIGINT', () => shutdown('SIGINT'))
+    process.once('SIGTERM', () => shutdown('SIGTERM'))
 }
 
 start().catch((error) => {
-    console.error('Application startup error:', error)
+    console.error(
+        'Application startup error:',
+        error
+    )
+
+    process.exitCode = 1
 })
