@@ -28,11 +28,6 @@ export async function showStatistics(
             user.id
         )
 
-    console.log(
-        'Statistics:',
-        statistics
-    )
-
     const message =
         buildStatisticsMessage(
             statistics

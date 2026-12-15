@@ -12,7 +12,7 @@ Show all your tasks.
 Create a new task.
 
 📊 Statistics
-Statistics (coming soon).
+View statistics about your tasks.
 
 ❓ Help
 Show this help message.

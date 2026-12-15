@@ -6,8 +6,6 @@ import { userService }
     from '../../user/user.service.js'
 import { taskService }
     from "../task.service.js"
-import { validateTaskTitle }
-    from '../task.validation.js'
 import { mainKeyboard }
     from "../../../keyboards/main.keyboard.js"
 import { ValidationError }
@@ -81,10 +79,16 @@ export async function handleEditByText(
         )
     }
 
-    let newTitle
+    let updatedTask
 
     try {
-        newTitle = validateTaskTitle(ctx.message.text)
+        updatedTask =
+            await taskService.updateTaskTitle(
+                taskId,
+                user.id,
+                ctx.message.text
+            )
+
     } catch (error) {
 
         if (error instanceof ValidationError) {
@@ -95,13 +99,6 @@ export async function handleEditByText(
 
         throw error
     }
-
-    const updatedTask =
-        await taskService.updateTaskTitle(
-            taskId,
-            user.id,
-            newTitle
-        )
 
     editSessions.delete(
         telegramId
