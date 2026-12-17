@@ -104,7 +104,3 @@ For development with automatic restarts:
 ```bash
 npm run dev
 ```
-
-## License
-
-No license specified.
