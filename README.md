@@ -104,3 +104,13 @@ For development with automatic restarts:
 ```bash
 npm run dev
 ```
+
+## Testing
+
+The project includes automated tests for task and user validation.
+
+To run the tests:
+
+```bash
+npm test
+```
